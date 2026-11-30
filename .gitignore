@@ -1,0 +1,21 @@
+# IDE / editor
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Log & cache
+*.log
+*.tmp
+storage/cache/*
+!storage/cache/.gitkeep
+
+# Konfigurasi lokal (jika nanti dipisah)
+config/database.local.php
+.env
+.env.*
