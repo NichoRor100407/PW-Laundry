@@ -21,8 +21,7 @@ class PaketLayanan extends Model
      */
     public function semua(): array
     {
-        // TODO Anggota 1: SELECT * ORDER BY jenis, nama_paket.
-        throw new LogicException('TODO Anggota 1: PaketLayanan::semua()');
+        return $this->all('jenis ASC, nama_paket ASC');
     }
 
     /**
@@ -32,8 +31,11 @@ class PaketLayanan extends Model
      */
     public function aktif(): array
     {
-        // TODO Anggota 1: WHERE aktif = 1 ORDER BY jenis, nama_paket.
-        throw new LogicException('TODO Anggota 1: PaketLayanan::aktif()');
+        $sql = 'SELECT * FROM paket_layanan
+                WHERE aktif = 1
+                ORDER BY jenis ASC, nama_paket ASC';
+
+        return $this->db->query($sql)->fetchAll();
     }
 
     /**
@@ -41,8 +43,21 @@ class PaketLayanan extends Model
      */
     public function simpan(array $data): int
     {
-        // TODO Anggota 1: INSERT nama_paket, jenis, harga, estimasi_hari, aktif.
-        throw new LogicException('TODO Anggota 1: PaketLayanan::simpan()');
+        $sql = 'INSERT INTO paket_layanan
+                    (nama_paket, jenis, harga, estimasi_hari, aktif)
+                VALUES
+                    (:nama_paket, :jenis, :harga, :estimasi_hari, :aktif)';
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([
+            'nama_paket'    => trim((string) ($data['nama_paket'] ?? '')),
+            'jenis'         => (string) ($data['jenis'] ?? 'kiloan'),
+            'harga'         => (float) ($data['harga'] ?? 0),
+            'estimasi_hari' => (int) ($data['estimasi_hari'] ?? 3),
+            'aktif'         => (int) ($data['aktif'] ?? 1) === 1 ? 1 : 0,
+        ]);
+
+        return (int) $this->db->lastInsertId();
     }
 
     /**
@@ -50,8 +65,22 @@ class PaketLayanan extends Model
      */
     public function ubah(int $id, array $data): bool
     {
-        // TODO Anggota 1: UPDATE data paket.
-        throw new LogicException('TODO Anggota 1: PaketLayanan::ubah()');
+        $sql = 'UPDATE paket_layanan
+                SET nama_paket = :nama_paket,
+                    jenis = :jenis,
+                    harga = :harga,
+                    estimasi_hari = :estimasi_hari
+                WHERE id_paket = :id';
+
+        $stmt = $this->db->prepare($sql);
+
+        return $stmt->execute([
+            'id'            => $id,
+            'nama_paket'    => trim((string) ($data['nama_paket'] ?? '')),
+            'jenis'         => (string) ($data['jenis'] ?? 'kiloan'),
+            'harga'         => (float) ($data['harga'] ?? 0),
+            'estimasi_hari' => (int) ($data['estimasi_hari'] ?? 3),
+        ]);
     }
 
     /**
@@ -59,7 +88,12 @@ class PaketLayanan extends Model
      */
     public function setAktif(int $id, bool $aktif): bool
     {
-        // TODO Anggota 1: UPDATE aktif = :aktif.
-        throw new LogicException('TODO Anggota 1: PaketLayanan::setAktif()');
+        $sql = 'UPDATE paket_layanan SET aktif = :aktif WHERE id_paket = :id';
+        $stmt = $this->db->prepare($sql);
+
+        return $stmt->execute([
+            'id'    => $id,
+            'aktif' => $aktif ? 1 : 0,
+        ]);
     }
 }
