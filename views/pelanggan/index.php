@@ -1,58 +1,57 @@
 <?php
-/**
- * Daftar pelanggan.
- * Variabel: $pelangganList, $keyword.
- * Pemilik tampilan: Anggota 3.
- */
+
 $pelangganList = $pelangganList ?? [];
 $keyword = $keyword ?? '';
 ?>
-<section class="panel">
-    <div class="panel-header">
-        <h2>Daftar Pelanggan</h2>
-        <a class="btn btn-primary" href="<?= e(url('pelanggan.php?aksi=tambah')) ?>">+ Tambah Pelanggan</a>
-    </div>
+<div class="page-heading">
+    <div><h2>Data pelanggan</h2><p>Kelola informasi kontak pelanggan laundry.</p></div>
+    <a class="btn btn-primary" href="<?= e(url('pelanggan.php?aksi=tambah')) ?>">＋ Tambah pelanggan</a>
+</div>
 
-    <form method="get" action="<?= e(url('pelanggan.php')) ?>" class="form-actions" style="margin-bottom:1rem;">
-        <input type="search" name="keyword" value="<?= e($keyword ?? '') ?>"
-               placeholder="Cari nama atau nomor HP" aria-label="Cari pelanggan">
-        <button type="submit" class="btn">Cari</button>
+<section class="panel">
+    <form method="get" action="<?= e(url('pelanggan.php')) ?>" class="toolbar">
+        <input class="field-search" type="search" name="keyword" value="<?= e($keyword) ?>"
+               placeholder="Cari nama atau nomor telepon..." aria-label="Cari pelanggan">
+        <button class="btn" type="submit">Cari pelanggan</button>
+        <?php if ($keyword !== ''): ?><a class="btn btn-quiet" href="<?= e(url('pelanggan.php')) ?>">Reset</a><?php endif; ?>
     </form>
 
-    <div class="table-wrap">
-        <table>
-            <thead>
-                <tr>
-                    <th>Nama</th>
-                    <th>No. HP</th>
-                    <th>Alamat</th>
-                    <th>Aksi</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php if (!empty($pelangganList)): ?>
-                    <?php foreach ($pelangganList as $pelanggan): ?>
-                        <tr>
-                            <td><?= e($pelanggan['nama']) ?></td>
-                            <td><?= e($pelanggan['no_hp']) ?></td>
-                            <td><?= e($pelanggan['alamat'] ?? '-') ?></td>
-                            <td>
-                                <a class="btn btn-sm" href="<?= e(url('pelanggan.php?aksi=ubah&id=' . $pelanggan['id_pelanggan'])) ?>">Ubah</a>
-                                <form method="post" action="<?= e(url('pelanggan.php?aksi=hapus')) ?>" style="display:inline;"
-                                      onsubmit="return confirm('Hapus pelanggan ini?');">
-                                    <?= csrf_field() ?>
-                                    <input type="hidden" name="id" value="<?= e($pelanggan['id_pelanggan']) ?>">
-                                    <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
-                                </form>
-                            </td>
-                        </tr>
-                    <?php endforeach; ?>
-                <?php else: ?>
+    <?php if (!empty($pelangganList)): ?>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Nama pelanggan</th><th>Nomor telepon</th><th>Alamat</th><th>Aksi</th></tr></thead>
+                <tbody>
+                <?php foreach ($pelangganList as $pelanggan): ?>
                     <tr>
-                        <td colspan="4" class="muted">Belum ada pelanggan.</td>
+                        <td><span class="table-primary"><?= e($pelanggan['nama'] ?? '-') ?></span></td>
+                        <td class="nowrap"><?= e($pelanggan['no_hp'] ?? '-') ?></td>
+                        <td><?= e($pelanggan['alamat'] ?? '—') ?></td>
+                        <td>
+                            <div class="table-actions">
+                                <a class="btn btn-sm" href="<?= e(url('pelanggan.php?aksi=ubah&id=' . urlencode((string) ($pelanggan['id_pelanggan'] ?? '')))) ?>">Ubah</a>
+                                <form method="post" action="<?= e(url('pelanggan.php?aksi=hapus')) ?>"
+                                      onsubmit="return confirm('Hapus data pelanggan ini? Tindakan ini tidak dapat dibatalkan.');">
+                                    <?= csrf_field() ?>
+                                    <input type="hidden" name="id" value="<?= e($pelanggan['id_pelanggan'] ?? '') ?>">
+                                    <button class="btn btn-sm btn-danger" type="submit">Hapus</button>
+                                </form>
+                            </div>
+                        </td>
                     </tr>
-                <?php endif; ?>
-            </tbody>
-        </table>
-    </div>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+    <?php else: ?>
+        <div class="empty-state">
+            <div class="empty-icon">♙</div>
+            <h3><?= $keyword !== '' ? 'Pelanggan tidak ditemukan' : 'Belum ada data pelanggan' ?></h3>
+            <p><?= $keyword !== '' ? 'Coba kata kunci lain atau hapus filter pencarian.' : 'Tambahkan data pelanggan agar proses pembuatan order lebih cepat.' ?></p>
+            <?php if ($keyword !== ''): ?>
+                <a class="btn" href="<?= e(url('pelanggan.php')) ?>">Tampilkan semua</a>
+            <?php else: ?>
+                <a class="btn btn-primary" href="<?= e(url('pelanggan.php?aksi=tambah')) ?>">Tambah pelanggan</a>
+            <?php endif; ?>
+        </div>
+    <?php endif; ?>
 </section>
