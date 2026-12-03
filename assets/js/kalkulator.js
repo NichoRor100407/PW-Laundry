@@ -1,38 +1,78 @@
-/**
- * Kalkulator estimasi harga — kerangka.
- * Pemilik: Anggota 3.
- *
- * Kontrak markup (lihat README.md bagian 7):
- * - form[data-kalkulator]
- * - select#id_paket dengan option[data-harga][data-jenis]
- * - input#berat (kiloan)
- * - input#jumlah_item (satuan)
- * - output#estimasi_harga
- *
- * TODO Anggota 3:
- * 1. Tampilkan input berat atau jumlah_item sesuai data-jenis.
- * 2. Hitung harga * kuantitas saat paket/input berubah.
- * 3. Format hasil sebagai Rupiah (id-ID).
- * 4. Tangani input kosong, negatif, desimal koma, dan pembulatan.
- * 5. Pastikan submit tetap bisa dilakukan tanpa JavaScript (server validasi).
- */
 (() => {
     'use strict';
 
     const form = document.querySelector('[data-kalkulator]');
     if (!form) return;
 
-    const paket = form.querySelector('#id_paket');
-    const berat = form.querySelector('#berat');
-    const jumlahItem = form.querySelector('#jumlah_item');
+    const paketSelect = form.querySelector('#id_paket');
+    const beratGroup = form.querySelector('#grup-berat');
+    const jumlahGroup = form.querySelector('#grup-jumlah-item');
+    const beratInput = form.querySelector('#berat');
+    const jumlahInput = form.querySelector('#jumlah_item');
     const output = form.querySelector('#estimasi_harga');
+    const unitOutput = form.querySelector('[data-preview-unit]');
+    const priceOutput = form.querySelector('[data-preview-price]');
 
-    if (!paket || !berat || !jumlahItem || !output) return;
+    const rupiah = new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        maximumFractionDigits: 0
+    });
 
-    // TODO: implementasi kalkulator di sini.
-    // Contoh alur:
-    // const opsi = paket.options[paket.selectedIndex];
-    // const harga = Number(opsi.dataset.harga || 0);
-    // const jenis = opsi.dataset.jenis || '';
-    // ... hitung dan tampilkan.
+    function parseDecimal(value) {
+        if (typeof value !== 'string') value = String(value ?? '');
+        let normalized = value.trim().replace(/\s/g, '');
+        if (!normalized) return 0;
+
+        // Input HTML dapat berisi koma saat pengguna mengetik desimal lokal.
+        if (normalized.includes(',') && normalized.includes('.')) {
+            // Format 1.250,5 -> 1250.5
+            normalized = normalized.replace(/\./g, '').replace(',', '.');
+        } else {
+            normalized = normalized.replace(',', '.');
+        }
+
+        const parsed = Number(normalized);
+        return Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
+    }
+
+    function getSelectedPackage() {
+        const option = paketSelect?.selectedOptions?.[0];
+        if (!option || !option.value) return { price: 0, type: '' };
+
+        const price = parseDecimal(option.dataset.harga || '0');
+        const type = option.dataset.jenis || '';
+        return { price, type };
+    }
+
+    function updateCalculator() {
+        const { price, type } = getSelectedPackage();
+        const isKiloan = type === 'kiloan';
+        const isSatuan = type === 'satuan';
+
+        beratGroup.hidden = !isKiloan;
+        jumlahGroup.hidden = !isSatuan;
+
+        beratInput.disabled = !isKiloan;
+        beratInput.required = isKiloan;
+        jumlahInput.disabled = !isSatuan;
+        jumlahInput.required = isSatuan;
+
+        const quantity = isKiloan
+            ? parseDecimal(beratInput.value)
+            : (isSatuan ? Math.floor(parseDecimal(jumlahInput.value)) : 0);
+
+        // Pembulatan dua desimal mengikuti pembulatan nominal uang.
+        const total = Math.round((price * quantity + Number.EPSILON) * 100) / 100;
+
+        if (output) output.textContent = rupiah.format(total);
+        if (unitOutput) unitOutput.textContent = isKiloan ? 'kg' : (isSatuan ? 'pcs' : '—');
+        if (priceOutput) priceOutput.textContent = rupiah.format(price);
+    }
+
+    paketSelect?.addEventListener('change', updateCalculator);
+    beratInput?.addEventListener('input', updateCalculator);
+    jumlahInput?.addEventListener('input', updateCalculator);
+
+    updateCalculator();
 })();

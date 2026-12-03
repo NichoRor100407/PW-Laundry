@@ -1,35 +1,31 @@
 <?php
-/**
- * Form publik cek status.
- * Variabel: $errors, $old.
- * Pemilik tampilan: Anggota 3.
- */
+
 $errors = $errors ?? [];
 $old = $old ?? [];
 ?>
+<div class="public-intro">
+    <div class="empty-icon">✓</div>
+    <h1>Lacak pesanan laundry</h1>
+    <p>Masukkan nomor nota untuk melihat perkembangan cucian Anda.</p>
+</div>
 <section class="public-card">
-    <h2>Cek Status Cucian</h2>
-    <p class="muted">Masukkan nomor nota yang tertera pada nota laundry Anda.</p>
+    <h2>Cek status pesanan</h2>
+    <p style="margin:5px 0 20px;font-size:12px">Nomor nota dapat ditemukan pada bukti transaksi yang diberikan saat pendaftaran order.</p>
 
     <?php if (!empty($errors)): ?>
-        <div class="alert alert-danger">
-            <?php foreach ($errors as $error): ?>
-                <div><?= e($error) ?></div>
-            <?php endforeach; ?>
-        </div>
+        <div class="alert alert-danger" role="alert"><?php foreach ($errors as $error): ?><div><?= e($error) ?></div><?php endforeach; ?></div>
     <?php endif; ?>
 
     <form method="get" action="<?= e(url('cek-status.php')) ?>" class="form-grid">
-        <div class="form-group">
-            <label for="nomor_nota">Nomor Nota</label>
-            <input type="text" id="nomor_nota" name="nomor_nota" required
-                   placeholder="Contoh: LDR-20261130-0001"
-                   value="<?= e($old['nomor_nota'] ?? '') ?>"
-                   autocomplete="off">
-            <span class="form-help">Format: LDR-YYYYMMDD-XXXX</span>
+        <div class="form-group full">
+            <label for="nomor_nota">Nomor nota <span class="required-mark">*</span></label>
+            <input type="text" id="nomor_nota" name="nomor_nota" required maxlength="40"
+                   placeholder="Contoh: LDR-20261203-0001" autocomplete="off" autocapitalize="characters"
+                   value="<?= e($old['nomor_nota'] ?? '') ?>">
+            <span class="form-help">Masukkan nomor secara lengkap tanpa spasi tambahan.</span>
         </div>
         <div class="form-actions">
-            <button type="submit" class="btn btn-primary">Cek Status</button>
+            <button class="btn btn-primary btn-block" type="submit">Lihat status pesanan</button>
         </div>
     </form>
 </section>

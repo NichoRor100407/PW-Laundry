@@ -1,38 +1,38 @@
 <?php
-/**
- * Sidebar admin.
- */
-
 if (!defined('APP_NAME')) {
     http_response_code(403);
     exit('Akses langsung tidak diizinkan.');
 }
 
 $current = basename($_SERVER['PHP_SELF'] ?? '');
-
 $menu = [
-    ['label' => 'Dashboard', 'file' => 'index.php'],
-    ['label' => 'Pelanggan', 'file' => 'pelanggan.php'],
-    ['label' => 'Paket Layanan', 'file' => 'paket.php'],
-    ['label' => 'Daftar Order', 'file' => 'order.php'],
-    ['label' => 'Order Baru', 'file' => 'order-baru.php'],
+    ['label' => 'Ringkasan', 'file' => 'index.php', 'symbol' => '⌂'],
+    ['label' => 'Pelanggan', 'file' => 'pelanggan.php', 'symbol' => '♙'],
+    ['label' => 'Paket layanan', 'file' => 'paket.php', 'symbol' => '▤'],
+    ['label' => 'Daftar order', 'file' => 'order.php', 'symbol' => '▣'],
+    ['label' => 'Order baru', 'file' => 'order-baru.php', 'symbol' => '＋'],
 ];
 ?>
 <aside class="sidebar no-print">
-    <a class="brand" href="<?= e(url('index.php')) ?>"><?= e(APP_NAME) ?></a>
+    <a class="brand" href="<?= e(url('index.php')) ?>">
+        <span class="brand-mark">L</span>
+        <span><?= e(APP_NAME) ?></span>
+    </a>
 
-    <nav aria-label="Menu utama">
+    <div class="sidebar-caption">Menu utama</div>
+    <nav aria-label="Navigasi utama">
         <?php foreach ($menu as $item): ?>
             <a href="<?= e(url($item['file'])) ?>"
-               class="<?= $current === $item['file'] ? 'active' : '' ?>">
-                <?= e($item['label']) ?>
+               class="<?= $current === $item['file'] ? 'active' : '' ?>"
+               <?= $current === $item['file'] ? 'aria-current="page"' : '' ?>>
+                <span class="nav-symbol" aria-hidden="true"><?= e($item['symbol']) ?></span>
+                <span><?= e($item['label']) ?></span>
             </a>
         <?php endforeach; ?>
     </nav>
 
-    <div class="sidebar-footer">
-        <a href="<?= e(url('cek-status.php')) ?>" target="_blank" rel="noopener">
-            Halaman Cek Status ↗
-        </a>
+    <div class="sidebar-bottom">
+        <a href="<?= e(url('cek-status.php')) ?>" target="_blank" rel="noopener">↗ Buka halaman cek status</a>
+        <div class="sidebar-note">Panel pengelolaan laundry</div>
     </div>
 </aside>
