@@ -2,7 +2,7 @@
 /**
  * Form order baru + kalkulator estimasi.
  *
- * TODO Anggota 2: hubungkan ke OrderController::create()/store().
+ * Entry file ini menghubungkan request ke OrderController::create()/store().
  */
 
 declare(strict_types=1);
@@ -10,12 +10,21 @@ declare(strict_types=1);
 require_once __DIR__ . '/config/app.php';
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/helpers/functions.php';
+require_once __DIR__ . '/controllers/OrderController.php';
 
+$controller = new OrderController(new OrderLaundry(), new Pelanggan(), new PaketLayanan());
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $controller->store();
+}
+
+$data = $controller->create();
+
+$pelangganList = $data['pelangganList'];
+$paketList = $data['paketList'];
+$errors = $data['errors'];
+$old = $data['old'];
 $pageTitle = 'Order Baru';
-$pelangganList = [];
-$paketList = [];
-$errors = [];
-$old = [];
 
 require __DIR__ . '/views/layouts/header.php';
 require __DIR__ . '/views/order/create.php';

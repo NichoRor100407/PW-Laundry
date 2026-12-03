@@ -6,8 +6,8 @@ Aplikasi admin untuk mengelola pelanggan, paket layanan, pesanan laundry kiloan/
 nota, dan tahapan status cucian. Pelanggan dapat mengecek status melalui form publik
 berdasarkan nomor nota.
 
-> **Status repo: kerangka awal.** File dengan komentar `TODO` belum diisi penuh.
-> Pembagian pekerjaan ada di [`TUGAS.md`](TUGAS.md).
+> **Status repo: fitur inti sudah diimplementasikan.** Alur order → nota → update
+> status → cek status berjalan. Panduan pengujian ada di bagian bawah.
 
 ---
 

@@ -2,8 +2,7 @@
 /**
  * Dashboard admin.
  *
- * Entry file ini sengaja tipis: bootstrap → controller → view.
- * TODO Anggota 2: muat DashboardController dan siapkan $ringkasan.
+ * Entry file ini sengaja tipis: bootstrap -> controller -> view.
  */
 
 declare(strict_types=1);
@@ -11,8 +10,12 @@ declare(strict_types=1);
 require_once __DIR__ . '/config/app.php';
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/helpers/functions.php';
+require_once __DIR__ . '/controllers/DashboardController.php';
 
-$ringkasan = [];
+$controller = new DashboardController(new OrderLaundry());
+$data = $controller->index();
+
+$ringkasan = $data['ringkasan'];
 $pageTitle = 'Dashboard';
 
 require __DIR__ . '/views/layouts/header.php';
