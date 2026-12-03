@@ -28,6 +28,16 @@ class StatusController
         $errors = [];
         $order = null;
 
+        // Kunjungan pertama tanpa parameter: tampilkan form kosong tanpa error.
+        // Validasi tetap berjalan saat form disubmit (termasuk nilai kosong).
+        if (!array_key_exists('nomor_nota', $_GET)) {
+            return [
+                'order'  => null,
+                'errors' => [],
+                'old'    => ['nomor_nota' => ''],
+            ];
+        }
+
         if ($nomor === '') {
             $errors['nomor_nota'] = 'Nomor nota wajib diisi.';
         } elseif (preg_match('/^LDR-\d{8}-\d{4,}$/', $nomor) !== 1) {
