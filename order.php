@@ -2,7 +2,7 @@
 /**
  * Daftar order + filter.
  *
- * TODO Anggota 2: hubungkan ke OrderController::index().
+ * Entry file ini menghubungkan request ke OrderController::index().
  */
 
 declare(strict_types=1);
@@ -10,13 +10,15 @@ declare(strict_types=1);
 require_once __DIR__ . '/config/app.php';
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/helpers/functions.php';
+require_once __DIR__ . '/controllers/OrderController.php';
 
+$controller = new OrderController(new OrderLaundry(), new Pelanggan(), new PaketLayanan());
+$data = $controller->index();
+
+$orderList = $data['orderList'];
+$filter = $data['filter'];
+$keyword = $data['keyword'];
 $pageTitle = 'Daftar Order';
-$orderList = [];
-$keyword = trim((string) ($_GET['keyword'] ?? ''));
-$filter = [
-    'status' => trim((string) ($_GET['status'] ?? '')),
-];
 
 require __DIR__ . '/views/layouts/header.php';
 require __DIR__ . '/views/order/index.php';

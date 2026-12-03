@@ -9,6 +9,15 @@ $paketList = $paketList ?? [];
 $errors = $errors ?? [];
 $old = $old ?? [];
 ?>
+<noscript>
+    <style>
+        /* Tanpa JavaScript, tampilkan kedua input agar form tetap bisa disubmit. */
+        #grup-berat[hidden],
+        #grup-jumlah-item[hidden] {
+            display: grid !important;
+        }
+    </style>
+</noscript>
 <section class="panel">
     <div class="panel-header">
         <h2>Order Baru</h2>

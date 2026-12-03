@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../models/OrderLaundry.php';
+require_once __DIR__ . '/../helpers/functions.php';
 
 class DashboardController
 {
@@ -16,11 +17,14 @@ class DashboardController
     }
 
     /**
-     * Siapkan $ringkasan lalu render dashboard.
+     * Siapkan data ringkasan untuk view dashboard.
+     *
+     * @return array{ringkasan: array<string, mixed>}
      */
-    public function index(): void
+    public function index(): array
     {
-        // TODO Anggota 2: ambil ringkasan, kirim ke view.
-        throw new LogicException('TODO Anggota 2: DashboardController::index()');
+        return [
+            'ringkasan' => $this->order->ringkasanDashboard(),
+        ];
     }
 }

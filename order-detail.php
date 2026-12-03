@@ -2,7 +2,7 @@
 /**
  * Detail order + form update status.
  *
- * TODO Anggota 2: hubungkan ke OrderController::detail().
+ * Entry file ini menghubungkan request ke OrderController::detail().
  */
 
 declare(strict_types=1);
@@ -10,11 +10,15 @@ declare(strict_types=1);
 require_once __DIR__ . '/config/app.php';
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/helpers/functions.php';
+require_once __DIR__ . '/controllers/OrderController.php';
 
+$controller = new OrderController(new OrderLaundry(), new Pelanggan(), new PaketLayanan());
+$data = $controller->detail();
+
+$order = $data['order'];
+$statusFlow = $data['statusFlow'];
+$errors = $data['errors'];
 $pageTitle = 'Detail Order';
-$order = [];
-$statusFlow = status_flow();
-$errors = [];
 
 require __DIR__ . '/views/layouts/header.php';
 require __DIR__ . '/views/order/detail.php';
