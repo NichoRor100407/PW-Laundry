@@ -35,24 +35,27 @@ terlibat di integrasi, testing, dan presentasi.
 
 **Checklist:**
 
-- [ ] Finalisasi ERD di `docs/ERD.md`.
-- [ ] Rapikan `database/laundry_db.sql`: 3 tabel, PK/FK, `UNIQUE(nomor_nota)`,
+- [x] Finalisasi ERD di `docs/ERD.md`.
+- [x] Rapikan `database/laundry_db.sql`: 3 tabel, PK/FK, `UNIQUE(nomor_nota)`,
       index status/tanggal, kolom `berat` + `jumlah_item`, data contoh.
-- [ ] Pastikan `config/database.php` memakai PDO: `ERRMODE_EXCEPTION`,
+- [x] Pastikan `config/database.php` memakai PDO: `ERRMODE_EXCEPTION`,
       `FETCH_ASSOC`, `EMULATE_PREPARES = false`, charset `utf8mb4`.
-- [ ] Lengkapi `models/Model.php` (base CRUD: `all`, `find`, `delete`, `count`).
-- [ ] `models/Pelanggan.php`: `cari()`, `simpan()`, `ubah()`, `hapus()`.
-- [ ] `models/PaketLayanan.php`: `semua()`, `aktif()`, `find()`, `simpan()`,
+- [x] Lengkapi `models/Model.php` (base CRUD: `all`, `find`, `delete`, `count`).
+- [x] `models/Pelanggan.php`: `cari()`, `simpan()`, `ubah()`, `hapus()`.
+- [x] `models/PaketLayanan.php`: `semua()`, `aktif()`, `find()`, `simpan()`,
       `ubah()`, `setAktif()`.
-- [ ] `models/OrderLaundry.php`: `buat()`, `find()`, `findDetail()`,
+- [x] `models/OrderLaundry.php`: `buat()`, `find()`, `findDetail()`,
       `findByNomorNota()`, `semuaDenganFilter()`, `ubahStatus()`, `ringkasanDashboard()`.
-- [ ] Semua query memakai prepared statement; tidak ada input masuk ke SQL string.
-- [ ] Uji query lewat phpMyAdmin atau skrip PHP sederhana.
-- [ ] Pastikan `berat` hanya untuk kiloan dan `jumlah_item` hanya untuk satuan
+- [x] Semua query memakai prepared statement; tidak ada input masuk ke SQL string.
+- [x] Uji query lewat phpMyAdmin atau skrip PHP sederhana.
+- [x] Pastikan `berat` hanya untuk kiloan dan `jumlah_item` hanya untuk satuan
       (validasi tambahan di controller).
 
 **Definition of Done:** import SQL bersih, relasi jalan, CRUD model teruji, tidak ada
 query error, data seed bisa dipakai untuk demo.
+
+> **Progress per 4 Desember 2026:** seluruh checklist Anggota 1 selesai. Rincian
+> deliverable dan bukti pengujian ada di [`docs/PROGRESS.md`](docs/PROGRESS.md).
 
 ---
 
