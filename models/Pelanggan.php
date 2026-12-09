@@ -1,10 +1,4 @@
 <?php
-/**
- * Model pelanggan.
- *
- * Pemilik: Anggota 1.
- */
-
 declare(strict_types=1);
 
 require_once __DIR__ . '/Model.php';
@@ -41,9 +35,6 @@ class Pelanggan extends Model
         return $stmt->fetchAll();
     }
 
-    /**
-     * Simpan pelanggan baru, kembalikan ID.
-     */
     public function simpan(array $data): int
     {
         $sql = 'INSERT INTO pelanggan (nama, no_hp, alamat)
@@ -59,9 +50,6 @@ class Pelanggan extends Model
         return (int) $this->db->lastInsertId();
     }
 
-    /**
-     * Ubah data pelanggan.
-     */
     public function ubah(int $id, array $data): bool
     {
         $sql = 'UPDATE pelanggan
@@ -80,10 +68,6 @@ class Pelanggan extends Model
         ]);
     }
 
-    /**
-     * Hapus pelanggan.
-     * Controller harus menangani PDOException jika pelanggan masih punya order.
-     */
     public function hapus(int $id): bool
     {
         return $this->delete($id);

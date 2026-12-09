@@ -2,12 +2,24 @@
 
 $ringkasan = $ringkasan ?? [];
 $orderTerbaru = $ringkasan['order_terbaru'] ?? [];
+$tanggalPendapatan = $tanggalPendapatan ?? $ringkasan['tanggal_pendapatan'] ?? date('Y-m-d');
+$labelTanggal = date('d/m/Y', strtotime($tanggalPendapatan));
+$pendapatanHarian = $ringkasan['pendapatan_harian'] ?? 0;
+$orderTanggal = $ringkasan['order_tanggal'] ?? 0;
 ?>
 <div class="page-heading">
     <div>
         <h2>Ringkasan operasional</h2>
         <p>Pantau aktivitas pesanan dan pemasukan laundry.</p>
     </div>
+
+    <form method="get" action="<?= e(url('index.php')) ?>" class="date-filter">
+        <label for="tanggal">Pendapatan tanggal</label>
+        <input type="date" id="tanggal" name="tanggal"
+               value="<?= e($tanggalPendapatan) ?>" max="<?= e(date('Y-m-d')) ?>">
+        <button class="btn btn-primary" type="submit">Tampilkan</button>
+        <a class="btn" href="<?= e(url('index.php')) ?>">Hari ini</a>
+    </form>
 </div>
 
 <section class="stats-grid" aria-label="Ringkasan">
@@ -22,11 +34,12 @@ $orderTerbaru = $ringkasan['order_terbaru'] ?? [];
         <span class="stat-foot">Belum berstatus diambil</span>
     </article>
     <article class="stat-card">
-        <span class="stat-label">Pendapatan bulan ini</span>
-        <strong class="stat-value" style="font-size:22px">
-            <?= e(isset($ringkasan['pendapatan_bulan_ini']) ? rupiah($ringkasan['pendapatan_bulan_ini']) : '—') ?>
-        </strong>
-        <span class="stat-foot">Akumulasi dari data order</span>
+        <span class="stat-label">Pendapatan <?= e($labelTanggal) ?></span>
+        <strong class="stat-value" style="font-size:22px"><?= e(rupiah($pendapatanHarian)) ?></strong>
+        <span class="stat-foot">
+            <?= e($orderTanggal) ?> order ·
+            Bulan ini <?= e(rupiah($ringkasan['pendapatan_bulan_ini'] ?? 0)) ?>
+        </span>
     </article>
 </section>
 

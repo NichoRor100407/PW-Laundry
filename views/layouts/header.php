@@ -5,10 +5,13 @@ if (!defined('APP_NAME')) {
     exit('Akses langsung tidak diizinkan.');
 }
 
+require_once __DIR__ . '/../../helpers/auth.php';
+
 session_start_once();
 $pageTitle = $pageTitle ?? APP_NAME;
 $pageSubtitle = $pageSubtitle ?? '';
 $isPublic = $isPublic ?? false;
+$currentUser = auth_user();
 $pesanSukses = flash('success');
 $pesanGagal = flash('error');
 ?>
@@ -42,7 +45,20 @@ $pesanGagal = flash('error');
                         <div class="topbar-subtitle"><?= e($pageSubtitle) ?></div>
                     <?php endif; ?>
                 </div>
-                <a class="btn btn-primary" href="<?= e(url('order-baru.php')) ?>">＋ Order baru</a>
+                <div class="topbar-actions">
+                    <?php if ($currentUser !== null): ?>
+                        <span class="user-chip" title="Login sebagai <?= e($currentUser['username']) ?>">
+                            <span class="user-avatar" aria-hidden="true"><?= e(mb_strtoupper(mb_substr((string) $currentUser['username'], 0, 1))) ?></span>
+                            <span><?= e($currentUser['username']) ?></span>
+                        </span>
+                        <a class="btn btn-sm btn-quiet" href="<?= e(url('reset-password.php')) ?>">Reset password</a>
+                        <form method="post" action="<?= e(url('logout.php')) ?>" class="logout-form">
+                            <?= csrf_field() ?>
+                            <button class="btn btn-sm btn-quiet" type="submit">Keluar</button>
+                        </form>
+                    <?php endif; ?>
+                    <a class="btn btn-primary" href="<?= e(url('order-baru.php')) ?>">＋ Order baru</a>
+                </div>
             </header>
 <?php endif; ?>
 

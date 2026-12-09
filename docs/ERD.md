@@ -1,7 +1,7 @@
 # ERD — LaundryKu
 
-Diagram relasi untuk tiga tabel wajib. Schema aktual ada di
-[`database/laundry_db.sql`](../database/laundry_db.sql).
+Diagram relasi untuk tiga tabel inti. Tabel `users` bersifat standalone untuk autentikasi
+pengelola. Schema aktual ada di [`database/laundry_db.sql`](../database/laundry_db.sql).
 
 ```mermaid
 erDiagram
@@ -45,6 +45,14 @@ erDiagram
         datetime created_at
         datetime updated_at
     }
+
+    USERS {
+        int id_user PK
+        varchar username UK
+        varchar password_hash
+        datetime created_at
+        datetime updated_at
+    }
 ```
 
 ## Relasi
@@ -54,6 +62,7 @@ erDiagram
 | `pelanggan` → `order_laundry` | 1 : N | Satu pelanggan boleh punya banyak order; order wajib punya pelanggan |
 | `paket_layanan` → `order_laundry` | 1 : N | Satu paket dipakai banyak order; order wajib punya paket |
 | `order_laundry.nomor_nota` | UNIQUE | Nomor nota tidak boleh duplikat |
+| `users` | standalone | Akun pengelola; tidak berelasi dengan order |
 
 ## Catatan desain
 

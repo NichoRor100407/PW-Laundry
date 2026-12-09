@@ -91,7 +91,9 @@ select:focus-visible, textarea:focus-visible {
     margin-top: auto; padding: 16px 10px 4px;
     border-top: 1px solid rgba(255,255,255,.13);
 }
-.sidebar-bottom a { color: #d3e8d9; font-size: 12px; }
+.sidebar-bottom a { display: block; margin-top: 6px; color: #d3e8d9; font-size: 12px; }
+.sidebar-user { display: grid; gap: 1px; margin-bottom: 9px; color: #8eaf9b; font-size: 11px; }
+.sidebar-user strong { color: #eaf4ed; font-size: 13px; }
 .sidebar-note { margin-top: 10px; color: #8eaf9b; font-size: 11px; }
 
 .app-main { min-height: 100vh; margin-left: 248px; padding: 0 34px 42px; }
@@ -103,6 +105,22 @@ select:focus-visible, textarea:focus-visible {
 .topbar-copy { min-width: 0; }
 .topbar h1 { margin: 0; font-size: 23px; letter-spacing: -.7px; font-weight: 750; }
 .topbar-subtitle { margin-top: 3px; color: var(--muted); font-size: 12px; }
+.topbar-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
+.user-chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 4px 10px 4px 4px; border: 1px solid var(--line);
+    border-radius: 99px; background: var(--green-50);
+    color: var(--green-900); font-size: 12px; font-weight: 650;
+}
+.user-avatar {
+    display: grid; place-items: center; width: 26px; height: 26px;
+    border-radius: 50%; background: var(--green-800); color: #fff;
+    font-size: 11px; font-weight: 750; text-transform: uppercase;
+}
+.logout-form { margin: 0; }
+.date-filter { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; }
+.date-filter label { color: var(--muted); font-size: 11px; font-weight: 650; }
+.date-filter input { width: auto; min-height: 38px; }
 .page-content { max-width: 1420px; margin: 0 auto; }
 .page-heading {
     display: flex; align-items: flex-end; justify-content: space-between;
@@ -290,6 +308,12 @@ tbody tr:hover { background: #fbfdfb; }
 }
 .public-card h2 { margin: 0 0 5px; font-size: 18px; }
 .public-card > p { color: var(--muted); }
+.auth-card { max-width: 430px; margin: 0 auto; }
+.auth-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.auth-head h2 { margin: 0; }
+.auth-head p { margin: 2px 0 0; font-size: 12px; }
+.auth-footer { margin: 16px 0 0; text-align: center; font-size: 12px; }
+.auth-panel { max-width: 620px; margin: 0 auto; }
 .public-footer { padding: 18px; color: var(--muted); font-size: 11px; text-align: center; }
 
 .nota-page { min-height: 100vh; padding: 28px 16px; background: #edf2ee; }

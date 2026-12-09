@@ -36,8 +36,9 @@ terlibat di integrasi, testing, dan presentasi.
 **Checklist:**
 
 - [x] Finalisasi ERD di `docs/ERD.md`.
-- [x] Rapikan `database/laundry_db.sql`: 3 tabel, PK/FK, `UNIQUE(nomor_nota)`,
-      index status/tanggal, kolom `berat` + `jumlah_item`, data contoh.
+- [x] Rapikan `database/laundry_db.sql`: 3 tabel inti + tabel `users`, PK/FK,
+      `UNIQUE(nomor_nota)`, index status/tanggal, kolom `berat` + `jumlah_item`,
+      data contoh, dan 3 akun pengelola ber-hash.
 - [x] Pastikan `config/database.php` memakai PDO: `ERRMODE_EXCEPTION`,
       `FETCH_ASSOC`, `EMULATE_PREPARES = false`, charset `utf8mb4`.
 - [x] Lengkapi `models/Model.php` (base CRUD: `all`, `find`, `delete`, `count`).
@@ -46,6 +47,7 @@ terlibat di integrasi, testing, dan presentasi.
       `ubah()`, `setAktif()`.
 - [x] `models/OrderLaundry.php`: `buat()`, `find()`, `findDetail()`,
       `findByNomorNota()`, `semuaDenganFilter()`, `ubahStatus()`, `ringkasanDashboard()`.
+- [x] `models/User.php`: `findByUsername()`, `verifikasi()`, `ubahPassword()`.
 - [x] Semua query memakai prepared statement; tidak ada input masuk ke SQL string.
 - [x] Uji query lewat phpMyAdmin atau skrip PHP sederhana.
 - [x] Pastikan `berat` hanya untuk kiloan dan `jumlah_item` hanya untuk satuan
@@ -67,8 +69,10 @@ query error, data seed bisa dipakai untuk demo.
 
 - [ ] Entry file root: `index.php`, `pelanggan.php`, `paket.php`, `order.php`,
       `order-baru.php`, `order-detail.php`, `nota.php`, `cek-status.php`,
-      `update-status.php`.
-- [ ] `DashboardController`: ringkasan order hari ini, order aktif, pendapatan bulan ini.
+      `update-status.php`, `login.php`, `logout.php`, `reset-password.php`.
+- [ ] `AuthController`: login 3 akun, logout, reset password, session + CSRF.
+- [ ] `DashboardController`: ringkasan order hari ini, order aktif, pendapatan
+      harian berdasarkan tanggal pilihan, dan pendapatan bulan ini.
 - [ ] `PelangganController`: list, form, simpan, ubah, hapus (POST + CSRF).
 - [ ] `PaketController`: list, form, simpan, ubah, aktif/nonaktif.
 - [ ] `OrderController`:
@@ -191,7 +195,7 @@ Aturan:
 
 | View | Variabel |
 |------|----------|
-| `views/dashboard/index.php` | `$ringkasan` |
+| `views/dashboard/index.php` | `$ringkasan`, `$tanggalPendapatan` |
 | `views/pelanggan/index.php` | `$pelangganList`, `$keyword` |
 | `views/pelanggan/form.php` | `$pelanggan` (array/null), `$errors`, `$old` |
 | `views/paket/index.php` | `$paketList` |
@@ -209,8 +213,11 @@ Bentuk `$ringkasan` untuk dashboard:
 [
   'order_hari_ini'       => int,
   'order_aktif'          => int,   // status belum 'diambil'
+  'tanggal_pendapatan'   => string, // Y-m-d pilihan filter
+  'pendapatan_harian'    => float,  // total order pada tanggal tsb
+  'order_tanggal'        => int,    // jumlah order pada tanggal tsb
   'pendapatan_bulan_ini' => float,
-  'order_terbaru'        => array, // maksimal 5 order
+  'order_terbaru'        => array,  // maksimal 5 order
 ]
 ```
 
@@ -219,6 +226,9 @@ Bentuk `$ringkasan` untuk dashboard:
 `e()`, `url()`, `asset()`, `redirect()`, `rupiah()`, `flash()`, `old()`,
 `set_old()`, `clear_old()`, `csrf_token()`, `csrf_field()`, `verify_csrf()`,
 `status_flow()`, `status_label()`, `status_badge_class()`.
+
+Auth (`helpers/auth.php`): `auth_user()`, `auth_check()`, `auth_login()`,
+`auth_logout()`, `require_login()`, `require_guest()`.
 
 ### 6.3 Bentuk data `$order`
 

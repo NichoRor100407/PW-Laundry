@@ -1,9 +1,3 @@
--- ============================================================
--- LaundryKu — Schema + Data Contoh
--- Import melalui phpMyAdmin atau:
---   mysql -u root -p < database/laundry_db.sql
--- ============================================================
-
 CREATE DATABASE IF NOT EXISTS laundry_db
     CHARACTER SET utf8mb4
     COLLATE utf8mb4_unicode_ci;
@@ -16,12 +10,10 @@ SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS order_laundry;
 DROP TABLE IF EXISTS paket_layanan;
 DROP TABLE IF EXISTS pelanggan;
+DROP TABLE IF EXISTS users;
 
 SET FOREIGN_KEY_CHECKS = 1;
 
--- ------------------------------------------------------------
--- 1. Pelanggan
--- ------------------------------------------------------------
 CREATE TABLE pelanggan (
     id_pelanggan INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     nama          VARCHAR(100) NOT NULL,
@@ -34,9 +26,6 @@ CREATE TABLE pelanggan (
     INDEX idx_pelanggan_no_hp (no_hp)
 ) ENGINE=InnoDB;
 
--- ------------------------------------------------------------
--- 2. Paket Layanan
--- ------------------------------------------------------------
 CREATE TABLE paket_layanan (
     id_paket      INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     nama_paket    VARCHAR(100)   NOT NULL,
@@ -51,12 +40,6 @@ CREATE TABLE paket_layanan (
     INDEX idx_paket_aktif (aktif)
 ) ENGINE=InnoDB;
 
--- ------------------------------------------------------------
--- 3. Order Laundry
---    berat       -> dipakai paket kiloan (kg)
---    jumlah_item -> dipakai paket satuan (pcs)
---    harga_satuan disimpan sebagai snapshot harga saat order dibuat
--- ------------------------------------------------------------
 CREATE TABLE order_laundry (
     id_order         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     nomor_nota       VARCHAR(30)    NOT NULL,
@@ -105,9 +88,15 @@ CREATE TABLE order_laundry (
     )
 ) ENGINE=InnoDB;
 
--- ============================================================
--- DATA CONTOH
--- ============================================================
+CREATE TABLE users (
+    id_user       INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    username      VARCHAR(50)  NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    created_at    DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at    DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP
+                                ON UPDATE CURRENT_TIMESTAMP,
+    UNIQUE KEY uq_users_username (username)
+) ENGINE=InnoDB;
 
 INSERT INTO pelanggan (nama, no_hp, alamat) VALUES
 ('Budi Santoso',  '081234567890', 'Jl. Merdeka No. 12, Bandung'),
@@ -148,3 +137,8 @@ INSERT INTO order_laundry (
     NOW(), DATE_ADD(CURDATE(), INTERVAL 3 DAY), NULL,
     'Selimut besar'
 );
+
+INSERT INTO users (username, password_hash) VALUES
+('ruben',  '$2y$12$ub6FaF29hBxAyb11E7udM.Qaekckn0E6d71vb/9hMCfzHQdmSEN6i'),
+('nico',   '$2y$12$3OJ2Yn1If64akkyhPUXC5emaN1LFzh6WOHRNRG.BOw8AC0M0PY//2'),
+('shidqi', '$2y$12$DX.r3Lx9pAStCbj2JkMJl.Z/kvLPGTCmxHbWXpDPnQ5.Bud16U0ta');

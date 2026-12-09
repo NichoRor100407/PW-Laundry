@@ -19,12 +19,30 @@ class DashboardController
     /**
      * Siapkan data ringkasan untuk view dashboard.
      *
-     * @return array{ringkasan: array<string, mixed>}
+     * @return array{ringkasan: array<string, mixed>, tanggal: string}
      */
     public function index(): array
     {
+        $tanggal = $this->normalisasiTanggal((string) ($_GET['tanggal'] ?? ''));
+
         return [
-            'ringkasan' => $this->order->ringkasanDashboard(),
+            'tanggal'   => $tanggal,
+            'ringkasan' => $this->order->ringkasanDashboard($tanggal),
         ];
+    }
+
+    /**
+     * Validasi tanggal filter; fallback ke hari ini.
+     */
+    private function normalisasiTanggal(string $tanggal): string
+    {
+        $tanggal = trim($tanggal);
+        $date = DateTimeImmutable::createFromFormat('!Y-m-d', $tanggal);
+
+        if ($date === false || $date->format('Y-m-d') !== $tanggal) {
+            return date('Y-m-d');
+        }
+
+        return $tanggal;
     }
 }
