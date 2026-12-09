@@ -8,7 +8,7 @@
 
 declare(strict_types=1);
 
-define('APP_NAME', 'LaundryKu');
+define('APP_NAME', 'RUNISI LAUNDRY');
 define('APP_ENV', getenv('APP_ENV') ?: 'development');
 define('APP_TIMEZONE', 'Asia/Jakarta');
 

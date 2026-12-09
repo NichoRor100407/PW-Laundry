@@ -13,13 +13,19 @@ $menu = [
     ['label' => 'Order baru', 'file' => 'order-baru.php', 'symbol' => '＋'],
 ];
 ?>
+
 <aside class="sidebar no-print">
     <a class="brand" href="<?= e(url('index.php')) ?>">
-        <span class="brand-mark">L</span>
-        <span><?= e(APP_NAME) ?></span>
+        <img
+            src="<?= e(asset('img/logo.png')) ?>"
+            alt=""
+            class="brand-logo"
+        >
+        <span class="brand-name">RUNISI <small>LAUNDRY</small></span>
     </a>
 
     <div class="sidebar-caption">Menu utama</div>
+
     <nav aria-label="Navigasi utama">
         <?php foreach ($menu as $item): ?>
             <a href="<?= e(url($item['file'])) ?>"
@@ -32,7 +38,6 @@ $menu = [
     </nav>
 
     <div class="sidebar-bottom">
-        <a href="<?= e(url('cek-status.php')) ?>" target="_blank" rel="noopener">↗ Buka halaman cek status</a>
-        <div class="sidebar-note">Panel pengelolaan laundry</div>
+        <a href="<?= e(url('cek-status.php')) ?>">Cek status pesanan</a>
     </div>
 </aside>
