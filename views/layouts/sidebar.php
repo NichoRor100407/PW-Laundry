@@ -38,19 +38,24 @@ $menu = [
         <?php endforeach; ?>
     </nav>
 
-    <div class="sidebar-bottom">
-<<<<<<< HEAD
-        <a href="<?= e(url('cek-status.php')) ?>">Cek status pesanan</a>
-=======
-        <?php if ($sidebarUser !== null): ?>
-            <div class="sidebar-user">
-                <span>Masuk sebagai</span>
-                <strong><?= e($sidebarUser['username']) ?></strong>
-            </div>
-        <?php endif; ?>
-        <a href="<?= e(url('reset-password.php')) ?>">Reset password</a>
-        <a href="<?= e(url('cek-status.php')) ?>" target="_blank" rel="noopener">↗ Buka halaman cek status</a>
-        <div class="sidebar-note">Panel pengelolaan laundry</div>
->>>>>>> f8c7aac7a8b9f4ea382b4dfe22637be181c17bab
+    
+<div class="sidebar-bottom">
+    <?php if ($sidebarUser !== null): ?>
+        <div class="sidebar-user">
+            <span>Masuk sebagai</span>
+            <strong><?= e($sidebarUser['username']) ?></strong>
+        </div>
+    <?php endif; ?>
+
+    <a href="<?= e(url('reset-password.php')) ?>">
+        Reset password
+    </a>
+
+    <a href="<?= e(url('cek-status.php')) ?>" target="_blank" rel="noopener">
+        Buka halaman cek status
+    </a>
+
+    <div class="sidebar-note">
+        Panel pengelolaan laundry
     </div>
-</aside>
+</div>
