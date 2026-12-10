@@ -13,14 +13,14 @@ $teleponToko = defined('STORE_PHONE') ? STORE_PHONE : '';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nota <?= e($order['nomor_nota'] ?? '-') ?> — <?= e(APP_NAME) ?></title>
-    <link rel="stylesheet" href="<?= e(asset('css/style.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset('css/style.css')) ?>?v=20261210c">
 </head>
 <body class="nota-page">
     <main class="nota">
         <header class="nota-header">
             <div>
                 <div class="nota-brand">
-                    <span class="brand-mark">L</span>
+                    <span class="brand-mark">R</span>
                     <div><h1><?= e(APP_NAME) ?></h1><span class="muted">Layanan laundry</span></div>
                 </div>
                 <?php if ($alamatToko !== '' || $teleponToko !== ''): ?>

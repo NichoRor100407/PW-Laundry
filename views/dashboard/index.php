@@ -7,7 +7,7 @@ $labelTanggal = date('d/m/Y', strtotime($tanggalPendapatan));
 $pendapatanHarian = $ringkasan['pendapatan_harian'] ?? 0;
 $orderTanggal = $ringkasan['order_tanggal'] ?? 0;
 ?>
-<div class="page-heading">
+<div class="page-heading page-heading-dashboard">
     <div>
         <h2>Ringkasan operasional</h2>
         <p>Pantau aktivitas pesanan dan pemasukan laundry.</p>

@@ -8,7 +8,7 @@ $old = $old ?? [];
 ?>
 <section class="public-card auth-card">
     <div class="auth-head">
-        <span class="brand-mark" aria-hidden="true">L</span>
+        <span class="brand-mark" aria-hidden="true">R</span>
         <div>
             <h2>Masuk ke panel</h2>
             <p class="muted">Gunakan akun pengelola laundry.</p>

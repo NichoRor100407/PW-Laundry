@@ -22,13 +22,13 @@ $pesanGagal = flash('error');
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#174b35">
     <title><?= e($pageTitle) ?> — <?= e(APP_NAME) ?></title>
-    <link rel="stylesheet" href="<?= e(asset('css/style.css')) ?>?v=20261209">
+    <link rel="stylesheet" href="<?= e(asset('css/style.css')) ?>?v=20261210c">
 </head>
 <body class="<?= $isPublic ? 'is-public' : 'is-admin' ?>">
 <?php if ($isPublic): ?>
     <header class="public-topbar no-print">
         <a class="brand" href="<?= e(url()) ?>">
-            <span class="brand-mark">L</span>
+            <span class="brand-mark" aria-hidden="true">R</span>
             <span><?= e(APP_NAME) ?></span>
         </a>
         <nav><a href="<?= e(url('cek-status.php')) ?>">Cek status pesanan</a></nav>

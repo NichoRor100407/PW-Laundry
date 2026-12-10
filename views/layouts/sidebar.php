@@ -5,6 +5,7 @@ if (!defined('APP_NAME')) {
 }
 
 $current = basename($_SERVER['PHP_SELF'] ?? '');
+$current = $current === 'order-detail.php' ? 'order.php' : $current;
 $sidebarUser = function_exists('auth_user') ? auth_user() : null;
 $menu = [
     ['label' => 'Ringkasan', 'file' => 'index.php', 'symbol' => '⌂'],
@@ -39,7 +40,6 @@ $menu = [
     </nav>
 
     <div class="sidebar-bottom">
-<<<<<<< HEAD
         <?php if ($sidebarUser !== null): ?>
             <div class="sidebar-user">
                 <span>Masuk sebagai</span>
@@ -49,8 +49,5 @@ $menu = [
         <a href="<?= e(url('reset-password.php')) ?>">Reset password</a>
         <a href="<?= e(url('cek-status.php')) ?>" target="_blank" rel="noopener">↗ Buka halaman cek status</a>
         <div class="sidebar-note">Panel pengelolaan laundry</div>
-=======
-        <a href="<?= e(url('cek-status.php')) ?>">Cek status pesanan</a>
->>>>>>> sidqi-views-baru
     </div>
 </aside>
