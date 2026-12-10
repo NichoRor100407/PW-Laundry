@@ -1,11 +1,4 @@
 <?php
-/**
- * Koneksi database (PDO).
- *
- * Ubah kredensial di bawah sesuai lingkungan lokal.
- * Default WAMP: user root, password kosong.
- */
-
 declare(strict_types=1);
 
 require_once __DIR__ . '/app.php';
