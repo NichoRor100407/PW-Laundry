@@ -20,9 +20,9 @@ $pesanGagal = flash('error');
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#174b35">
+    <meta name="theme-color" content="#2E6F5E">
     <title><?= e($pageTitle) ?> — <?= e(APP_NAME) ?></title>
-    <link rel="stylesheet" href="<?= e(asset('css/style.css')) ?>?v=20261210c">
+    <link rel="stylesheet" href="<?= e(asset('css/style.css')) ?>?v=20261210d">
 </head>
 <body class="<?= $isPublic ? 'is-public' : 'is-admin' ?>">
 <?php if ($isPublic): ?>

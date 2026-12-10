@@ -13,7 +13,7 @@ $teleponToko = defined('STORE_PHONE') ? STORE_PHONE : '';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nota <?= e($order['nomor_nota'] ?? '-') ?> — <?= e(APP_NAME) ?></title>
-    <link rel="stylesheet" href="<?= e(asset('css/style.css')) ?>?v=20261210c">
+    <link rel="stylesheet" href="<?= e(asset('css/style.css')) ?>?v=20261210d">
 </head>
 <body class="nota-page">
     <main class="nota">
