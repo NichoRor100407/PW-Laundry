@@ -1,10 +1,9 @@
-# Laporan Pembagian Tugas — 3 Orang
+# Pembagian Tugas
 
 **Proyek:** Sistem Manajemen Pesanan Jasa Laundry Kiloan & Satuan
 **Aplikasi:** RUNISI LAUNDRY
 **Stack:** PHP Native, MySQL/MariaDB, HTML, CSS, JavaScript vanilla
 **Status akhir:** Selesai dan sudah diuji
-**Tanggal pembaruan:** 10 Desember 2026
 
 ---
 
@@ -12,9 +11,9 @@
 
 | Anggota | Peran | Status | Hasil utama |
 |---------|-------|--------|-------------|
-| **Anggota 1** | Database, Model & Master Data | **Selesai** | Schema, seed, model PDO, CRUD pelanggan dan paket, validasi data |
-| **Anggota 2** | Controller & Business Logic | **Selesai** | Login, order, nota, status, dashboard, CSRF, validasi server |
-| **Anggota 3** | View, CSS & JavaScript | **Selesai** | Layout, form, kalkulator, nota cetak, tampilan responsif, palet warna |
+| **Ruben** | Database, Model & Master Data | **Selesai** | Schema, seed, model PDO, CRUD pelanggan dan paket, validasi data |
+| **Nico** | Controller & Business Logic | **Selesai** | Login, order, nota, status, dashboard, CSRF, validasi server |
+| **Shidqi** | View, CSS & JavaScript | **Selesai** | Layout, form, kalkulator, nota cetak, tampilan responsif, palet warna |
 
 Alur utama **login → order → nota → update status → cek status publik** sudah
 berjalan end-to-end. Seluruh fitur wajib dan fitur pendukung sudah diimplementasikan.
@@ -25,24 +24,24 @@ berjalan end-to-end. Seluruh fitur wajib dan fitur pendukung sudah diimplementas
 
 Pembagian mengikuti tiga pilar requirement:
 
-1. **Database & Model** → Anggota 1
-2. **Controller & Business Logic** → Anggota 2
-3. **View, CSS & JavaScript** → Anggota 3
+1. **Database & Model** → Ruben
+2. **Controller & Business Logic** → Nico
+3. **View, CSS & JavaScript** → Shidqi
 
 Setiap anggota memiliki area file utama sendiri agar pekerjaan tidak saling
 menimpa. Integrasi, pengujian, dan presentasi tetap dilakukan bersama.
 
 | Anggota | Area file utama |
 |---------|-----------------|
-| **Anggota 1** | `database/`, `config/database.php`, `models/`, `docs/ERD.md` |
-| **Anggota 2** | `controllers/`, entry file root, `helpers/` |
-| **Anggota 3** | `views/`, `assets/css/`, `assets/js/`, `assets/img/` |
+| **Ruben** | `database/`, `config/database.php`, `models/`, `docs/ERD.md` |
+| **Nico** | `controllers/`, entry file root, `helpers/` |
+| **Shidqi** | `views/`, `assets/css/`, `assets/js/`, `assets/img/` |
 
 ---
 
 ## 3. Checklist akhir per anggota
 
-### Anggota 1 — Database, Model & Master Data
+### Ruben — Database, Model & Master Data
 
 **Fokus:** data tersimpan benar, relasi konsisten, query aman.
 
@@ -78,7 +77,7 @@ dapat digunakan untuk demo.
 
 ---
 
-### Anggota 2 — Controller & Business Logic
+### Nico — Controller & Business Logic
 
 **Fokus:** alur request, validasi, perhitungan, nota, dan status.
 
@@ -115,7 +114,7 @@ validasi menolak input salah, dan request POST tanpa CSRF ditolak.
 
 ---
 
-### Anggota 3 — View, CSS & JavaScript
+### Shidqi — View, CSS & JavaScript
 
 **Fokus:** tampilan jelas, form nyaman, kalkulator akurat, dan nota siap cetak.
 
@@ -206,11 +205,11 @@ Fitur yang sudah teruji:
 
 | Anggota | Materi yang dijelaskan |
 |---------|------------------------|
-| **Anggota 1** | ERD, struktur tabel, relasi, seed, model PDO, keamanan query, integritas data |
-| **Anggota 2** | Alur login, pembuatan order, perhitungan total, nota, status, dashboard, CSRF |
-| **Anggota 3** | Layout, form, kalkulator JavaScript, responsive, nota cetak, palet warna |
+| **Ruben** | ERD, struktur tabel, relasi, seed, model PDO, keamanan query, integritas data |
+| **Nico** | Alur login, pembuatan order, perhitungan total, nota, status, dashboard, CSRF |
+| **Shidqi** | Layout, form, kalkulator JavaScript, responsive, nota cetak, palet warna |
 
-**Urutan demo yang disarankan:**
+**Urutan demo:**
 
 1. Login menggunakan salah satu akun.
 2. Tampilkan dashboard dan filter pendapatan harian.
@@ -231,5 +230,3 @@ Fitur yang sudah teruji:
 - [x] Form memakai CSRF dan validasi server-side.
 - [x] Seluruh output dinamis di-escape.
 - [x] Tampilan responsif dan nota dapat dicetak.
-- [x] `README.md` sudah diperbarui menjadi panduan penggunaan aplikasi.
-- [x] Setiap anggota dapat menjelaskan area kerjanya dan alur aplikasi secara garis besar.
