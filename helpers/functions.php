@@ -144,9 +144,12 @@ function verify_csrf(): void
     session_start_once();
 
     $token = $_POST['_csrf'] ?? '';
+    $sessionToken = $_SESSION['_csrf'] ?? '';
 
-    if (!is_string($token) || !hash_equals($_SESSION['_csrf'] ?? '', $token)) {
-        http_response_code(419);
+    if (!is_string($token) || $token === ''
+        || !is_string($sessionToken) || $sessionToken === ''
+        || !hash_equals($sessionToken, $token)) {
+        http_response_code(403);
         exit('Sesi kedaluwarsa. Muat ulang halaman lalu coba lagi.');
     }
 }

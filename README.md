@@ -6,8 +6,11 @@ Aplikasi admin untuk mengelola pelanggan, paket layanan, pesanan laundry kiloan/
 nota, dan tahapan status cucian. Pelanggan dapat mengecek status melalui form publik
 berdasarkan nomor nota.
 
-> **Status repo: fitur inti sudah diimplementasikan.** Alur order → nota → update
-> status → cek status berjalan. Panduan pengujian ada di bagian bawah.
+Panel admin dilindungi login. Dashboard menampilkan pemasukan **per tanggal** yang
+bisa dipilih, sehingga pemilik usaha dapat melihat pendapatan harian tertentu.
+
+> **Status repo: fitur inti sudah diimplementasikan.** Alur login → order → nota →
+> update status → cek status berjalan. Panduan pengujian ada di bagian bawah.
 
 ---
 
@@ -19,8 +22,9 @@ berdasarkan nomor nota.
 | 2 | Controller | Pembuatan nota, pencarian status berdasarkan nomor nota, pembaruan tahapan cucian |
 | 3 | View & JavaScript | Kalkulator estimasi harga otomatis saat paket dipilih dan berat/jumlah diketik |
 
-Fitur pendukung: dashboard, CRUD pelanggan/paket, filter order, nota siap cetak,
-timeline status, CSRF, flash message, dan validasi server-side.
+Fitur pendukung: login 3 akun pengelola, reset password, dashboard pemasukan harian,
+CRUD pelanggan/paket, filter order, nota siap cetak, timeline status, CSRF, flash
+message, dan validasi server-side.
 
 ---
 
@@ -48,6 +52,7 @@ PW-Laundry/
 │   ├── app.php                 # APP_NAME, timezone, BASE_URL, error reporting
 │   └── database.php            # Koneksi PDO, fungsi db()
 ├── controllers/
+│   ├── AuthController.php      # Login, logout, reset password
 │   ├── DashboardController.php
 │   ├── OrderController.php
 │   ├── PaketController.php
@@ -58,13 +63,16 @@ PW-Laundry/
 ├── docs/
 │   └── ERD.md
 ├── helpers/
+│   ├── auth.php                # Session login, guard, helper auth
 │   └── functions.php           # e(), url(), rupiah(), flash(), CSRF, status
 ├── models/
 │   ├── Model.php               # Base model PDO
 │   ├── OrderLaundry.php
 │   ├── PaketLayanan.php
-│   └── Pelanggan.php
+│   ├── Pelanggan.php
+│   └── User.php                # Akun pengelola + verifikasi password
 ├── views/
+│   ├── auth/{login,reset-password}.php
 │   ├── dashboard/index.php
 │   ├── layouts/{header,sidebar,footer}.php
 │   ├── nota/print.php
@@ -72,7 +80,10 @@ PW-Laundry/
 │   ├── paket/{index,form}.php
 │   ├── pelanggan/{index,form}.php
 │   └── status/{cek,hasil}.php
-├── index.php                   # Dashboard admin
+├── index.php                   # Dashboard admin (login wajib)
+├── login.php                   # Form login pengelola
+├── logout.php                  # Handler logout (POST + CSRF)
+├── reset-password.php          # Reset password akun yang sedang login
 ├── pelanggan.php               # CRUD pelanggan
 ├── paket.php                   # CRUD paket layanan
 ├── order.php                   # Daftar/filter order
@@ -104,14 +115,31 @@ tidak perlu diubah. Untuk CLI, `BASE_URL` bernilai kosong.
 
 | URL | Fungsi |
 |-----|--------|
-| `/index.php` | Dashboard admin |
+| `/login.php` | Login pengelola (3 akun) |
+| `/logout.php` | Keluar (POST + CSRF) |
+| `/reset-password.php` | Reset password akun yang sedang login |
+| `/index.php` | Dashboard admin + pemasukan harian |
 | `/pelanggan.php` | Daftar/tambah/ubah pelanggan |
 | `/paket.php` | Daftar/tambah/ubah paket |
 | `/order.php` | Daftar order + filter |
 | `/order-baru.php` | Buat order + kalkulator estimasi |
 | `/order-detail.php?id=1` | Detail order + update status |
 | `/nota.php?nomor=...` | Nota siap cetak |
-| `/cek-status.php` | Form publik cek status |
+| `/cek-status.php` | Form publik cek status (tanpa login) |
+
+### Akun demo
+
+Tabel `users` diisi otomatis oleh `database/laundry_db.sql`:
+
+| Username | Password awal |
+|----------|---------------|
+| `ruben` | `laundry123` |
+| `nico` | `laundry123` |
+| `shidqi` | `laundry123` |
+
+Password disimpan sebagai hash (`password_hash()`), tidak pernah ditampilkan di
+aplikasi. Untuk mengganti password, login lalu buka **Reset password**. Halaman admin
+lain akan mengarahkan ke login bila belum masuk; `cek-status.php` tetap publik.
 
 ---
 
@@ -129,6 +157,8 @@ Aturan:
 - **Controller** menangani validasi, perhitungan, redirect, dan flash message.
 - **Model** hanya query database; tidak boleh mencetak HTML.
 - **View** hanya menampilkan data; tidak boleh query database.
+- **Auth** memakai session PHP; `require_login()` melindungi entry file admin dan
+  `require_guest()` mencegah halaman login dibuka ulang saat sudah masuk.
 - Semua output dinamis di-escape dengan `e()`.
 - Semua query memakai prepared statement.
 - Total biaya **selalu dihitung ulang di server**; JavaScript hanya untuk preview.
@@ -136,6 +166,14 @@ Aturan:
 ---
 
 ## 6. Aturan Data
+
+### Pemasukan dashboard
+
+- Dashboard menerima query `?tanggal=YYYY-MM-DD`; default hari ini.
+- Tanggal divalidasi di controller dan model; format tidak valid kembali ke hari ini.
+- `pendapatan_harian` = `SUM(total_biaya)` order dengan `DATE(tanggal_masuk) = tanggal`.
+- `order_tanggal` = jumlah order pada tanggal tersebut.
+- `pendapatan_bulan_ini` tetap ditampilkan sebagai pembanding.
 
 ### Status cucian
 
@@ -198,6 +236,10 @@ Perilaku:
 ## 8. Checklist Pengujian
 
 - [ ] Import SQL berhasil tanpa error.
+- [ ] Login `ruben`/`laundry123` berhasil; password salah ditolak.
+- [ ] Halaman admin tidak bisa dibuka tanpa login, `cek-status.php` tetap publik.
+- [ ] Reset password berhasil dan login berikutnya memakai password baru.
+- [ ] Dashboard menampilkan pemasukan tanggal hari ini dan tanggal lain yang dipilih.
 - [ ] Tambah/ubah/hapus pelanggan.
 - [ ] Tambah/ubah/nonaktifkan paket.
 - [ ] Buat order kiloan → total benar → nomor nota muncul.
@@ -214,7 +256,6 @@ Perilaku:
 
 ## 9. Nilai Tambah (Opsional)
 
-- Login admin dengan `password_hash()` dan session.
 - Riwayat perubahan status (`riwayat_status`).
 - Pagination dan pencarian order.
 - Export laporan ke CSV/PDF.

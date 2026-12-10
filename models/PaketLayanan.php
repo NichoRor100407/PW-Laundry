@@ -1,10 +1,4 @@
 <?php
-/**
- * Model paket layanan.
- *
- * Pemilik: Anggota 1.
- */
-
 declare(strict_types=1);
 
 require_once __DIR__ . '/Model.php';
@@ -60,9 +54,6 @@ class PaketLayanan extends Model
         return (int) $this->db->lastInsertId();
     }
 
-    /**
-     * Ubah paket.
-     */
     public function ubah(int $id, array $data): bool
     {
         $sql = 'UPDATE paket_layanan
@@ -83,9 +74,6 @@ class PaketLayanan extends Model
         ]);
     }
 
-    /**
-     * Aktifkan / nonaktifkan paket.
-     */
     public function setAktif(int $id, bool $aktif): bool
     {
         $sql = 'UPDATE paket_layanan SET aktif = :aktif WHERE id_paket = :id';

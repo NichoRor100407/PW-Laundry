@@ -1,12 +1,4 @@
 <?php
-/**
- * Model order laundry.
- *
- * Pemilik: Anggota 1.
- * Query detail mengembalikan data join pelanggan + paket agar view
- * tidak perlu query sendiri.
- */
-
 declare(strict_types=1);
 
 require_once __DIR__ . '/Model.php';
@@ -187,10 +179,16 @@ class OrderLaundry extends Model
     /**
      * Data ringkasan dashboard.
      *
+     * Pendapatan dihitung per tanggal agar pemilik usaha bisa memilih
+     * tanggal tertentu dan melihat pemasukan hari itu.
+     *
+     * @param string|null $tanggal Format Y-m-d; default hari ini.
      * @return array<string, mixed>
      */
-    public function ringkasanDashboard(): array
+    public function ringkasanDashboard(?string $tanggal = null): array
     {
+        $tanggal = $this->normalisasiTanggal($tanggal);
+
         $orderHariIni = (int) $this->db
             ->query('SELECT COUNT(*) FROM order_laundry WHERE DATE(tanggal_masuk) = CURDATE()')
             ->fetchColumn();
@@ -198,6 +196,14 @@ class OrderLaundry extends Model
         $orderAktif = (int) $this->db
             ->query("SELECT COUNT(*) FROM order_laundry WHERE status_cucian <> 'diambil'")
             ->fetchColumn();
+
+        $stmtTanggal = $this->db->prepare(
+            'SELECT COUNT(*) AS jumlah_order, COALESCE(SUM(total_biaya), 0) AS pendapatan
+             FROM order_laundry
+             WHERE DATE(tanggal_masuk) = :tanggal'
+        );
+        $stmtTanggal->execute(['tanggal' => $tanggal]);
+        $ringkasanTanggal = $stmtTanggal->fetch() ?: ['jumlah_order' => 0, 'pendapatan' => 0];
 
         $pendapatanBulanIni = (float) $this->db
             ->query('SELECT COALESCE(SUM(total_biaya), 0)
@@ -212,9 +218,27 @@ class OrderLaundry extends Model
         return [
             'order_hari_ini'       => $orderHariIni,
             'order_aktif'          => $orderAktif,
+            'tanggal_pendapatan'   => $tanggal,
+            'pendapatan_harian'    => (float) ($ringkasanTanggal['pendapatan'] ?? 0),
+            'order_tanggal'        => (int) ($ringkasanTanggal['jumlah_order'] ?? 0),
             'pendapatan_bulan_ini' => $pendapatanBulanIni,
             'order_terbaru'        => $this->db->query($sqlTerbaru)->fetchAll(),
         ];
+    }
+
+    /**
+     * Pastikan tanggal yang dipakai query valid (Y-m-d).
+     */
+    private function normalisasiTanggal(?string $tanggal): string
+    {
+        $tanggal = trim((string) $tanggal);
+        $date = DateTimeImmutable::createFromFormat('!Y-m-d', $tanggal);
+
+        if ($date === false || $date->format('Y-m-d') !== $tanggal) {
+            return date('Y-m-d');
+        }
+
+        return $tanggal;
     }
 
     private function selectDetailSql(): string

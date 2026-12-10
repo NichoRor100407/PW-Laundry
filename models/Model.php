@@ -1,11 +1,4 @@
 <?php
-/**
- * Base model.
- *
- * Menyediakan operasi CRUD generik. Model turunan wajib mengisi
- * $table dan $primaryKey.
- */
-
 declare(strict_types=1);
 
 require_once __DIR__ . '/../config/database.php';
@@ -28,8 +21,6 @@ abstract class Model
     {
         $sql = "SELECT * FROM {$this->table}";
 
-        // Catatan: $orderBy hanya untuk nilai internal/whitelist,
-        // jangan pernah memasukkan input user langsung ke sini.
         if ($orderBy !== null && $orderBy !== '') {
             $sql .= " ORDER BY {$orderBy}";
         }
